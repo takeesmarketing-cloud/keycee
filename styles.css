@@ -1495,6 +1495,12 @@ body.page-ready .inner-hero-actions {
   .container {
     width: min(100% - 56px, 850px);
   }
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-card-copy {
+    padding: 24px 46px 24px 18px;
+  }
   .nav-menu {
     gap: 18px;
   }
@@ -1589,8 +1595,8 @@ body.page-ready .inner-hero-actions {
     font-size: 12px;
   }
   .menu-toggle {
-    width: 43px;
-    height: 43px;
+    width: 44px;
+    height: 44px;
     position: relative;
     z-index: 3;
     display: flex;
@@ -1637,8 +1643,8 @@ body.page-ready .inner-hero-actions {
     box-shadow: -24px 0 70px rgb(0 0 0 / 30%);
     opacity: 0;
     visibility: hidden;
-    transform: translateX(102%);
-    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility .35s;
+    clip-path: inset(0 0 0 100%);
+    transition: opacity .3s ease, clip-path .35s cubic-bezier(.2,.7,.2,1), visibility .35s;
   }
   .nav-menu::before {
     margin-bottom: 22px;
@@ -1650,7 +1656,7 @@ body.page-ready .inner-hero-actions {
   .nav-menu.is-open {
     opacity: 1;
     visibility: visible;
-    transform: translateX(0);
+    clip-path: inset(0);
   }
   .nav-menu > a:not(.button) {
     display: flex;
@@ -1827,6 +1833,16 @@ body.page-ready .inner-hero-actions {
   .service-card {
     grid-template-columns: 42% 58%;
     min-height: 210px;
+    padding-inline: 0;
+  }
+  .service-card-copy {
+    padding: 20px 46px 20px 18px;
+  }
+  .service-arrow {
+    right: 14px;
+    bottom: 14px;
+    width: 32px;
+    height: 32px;
   }
   .service-card-image {
     min-height: 210px;
@@ -1932,11 +1948,20 @@ body.page-ready .inner-hero-actions {
   .service-card {
     grid-template-columns: 38% 62%;
   }
+  .service-card-copy {
+    padding: 14px 40px 14px 12px;
+  }
   .service-card h3 {
     font-size: 15px;
   }
   .service-card p {
     font-size: 10px;
+  }
+  .service-arrow {
+    right: 10px;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
   }
   .form-row {
     grid-template-columns: 1fr;
@@ -2932,5 +2957,18 @@ body.page-ready .inner-hero-actions {
   .contact-location-card p {
     font-size: 16px;
     line-height: 1.75;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 1000px) and (orientation: landscape) {
+  .hero {
+    min-height: max(360px, 100svh);
+    height: 100svh;
+    max-height: none;
   }
 }
