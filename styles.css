@@ -230,6 +230,10 @@ button, a {
   filter: none;
 }
 
+.intro-cta:hover {
+  border-color: var(--charcoal);
+}
+
 .button-blue:active {
   color: var(--navy);
   background: var(--white);
